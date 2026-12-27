@@ -33,7 +33,8 @@ Nothing here has run on real hardware. All numbers are calculated or come from d
 The phone stays closed and keeps its battery. A USB-C hub connects it to the TV, and an ESP32-S3 board in one of the hub's USB ports makes it controllable from your phone. This is the version I will test first.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 40, "padding": 9}}}%%
+flowchart TB
     PHONE["Your phone<br/>remote control page"] -->|Wi-Fi| ESP["ESP32-S3 board"]
     ESP -->|"USB keyboard, mouse,<br/>touch screen"| HUB["USB-C hub"]
     HUB <-->|USB-C| S22["Galaxy S22<br/>running Samsung DeX"]
