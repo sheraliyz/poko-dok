@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+*.kicad_pro linguist-language=JSON
+*.kicad_pcb linguist-generated
+
+# Drawings, models and fabrication files stay byte for byte as they were made
+*.dxf       -text linguist-generated
+*.step      -text -diff linguist-generated
+*.stp       -text -diff linguist-generated
+hardware/fabrication/** -text
+LICENSES/*  -text
+
+*.zip       binary
+*.jpg       binary
+*.png       binary
+*.gif       binary
+*.webp      binary
+*.mp4       binary
+*.pdf       binary
+*.xlsx      binary

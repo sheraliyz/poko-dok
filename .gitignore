@@ -1,0 +1,42 @@
+# KiCad: personal settings, backups, lock files
+*.kicad_prl
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+~*.lck
+fp-info-cache
+*.bak
+
+# Python and OpenSCAD
+__pycache__/
+*.pyc
+.venv/
+*.off
+*.stl
+
+# Firmware builds
+build/
+build-sim/
+managed_components/
+firmware/sdkconfig
+sdkconfig.old
+firmware/sinov/*.bin
+firmware/sinov/*.sock
+firmware/sinov/*.err
+
+# Secrets
+.env
+.env.*
+secrets.*
+*.pem
+*.key
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Tools of the owner, not part of the project
+yigish.sh
+.yigish-*/

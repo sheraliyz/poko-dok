@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Poko Dok">
+<meta name="theme-color" content="#0e1013">
+<meta name="format-detection" content="telephone=no">
+<title>Poko Dok pulti</title>
+<meta name="claude:search" content="Poko Dok uchun telefon pultining ishlaydigan namunasi. Tepada taqlid qilingan televizor, pastda qora va neon yashil sensorli pult: YouTube tugmasi, qidiruv, sichqoncha, ovoz va pauza. TV remote control demo, trackpad remote, DeX remote.">
+<style>
+:root{
+  --fon:#0e1013;--panel:#252830;--panel2:#1d2026;--tugma:#2a2e36;--bosiq:#363b45;--chiziq:#3a3f49;
+  --matn:#f3f5ef;--xira:#a7adb0;
+  --yashil:#dcff45;--nur:134,255,20;--soniq:#323d14;
+  --jez:#e0ab4f;--jez2:#b07d2f;--qizil:#ff6a55;
+  --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+  font:400 16px/1.4 ui-rounded,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--fon);color:var(--matn)}
+body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--yashil);outline-offset:2px}
+
+/* ---- Pult */
+.korinish{position:absolute;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+#pult{padding:calc(var(--t) + 6px) 16px calc(var(--b) + 12px);gap:10px}
+.bosh{display:flex;align-items:center;gap:8px;height:44px;flex:none}
+.bosh .ikon{width:44px;height:44px;display:grid;place-items:center;color:var(--xira);border-radius:14px}
+.bosh .ikon:active{background:var(--bosiq);color:var(--matn)}
+.bosh .ikon svg{width:23px;height:23px}
+.holat{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;color:var(--xira);min-width:0;height:44px}
+.holat i{width:9px;height:9px;border-radius:50%;background:var(--soniq);flex:none}
+.holat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yoniq .holat{color:var(--matn)}
+.yoniq .holat i{background:var(--yashil);box-shadow:0 0 10px 1px rgba(var(--nur),.8)}
+.uyqu .holat i{background:var(--jez)}
+
+.k{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--tugma);border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.4);min-width:0;overflow:hidden}
+.k::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--yashil);box-shadow:0 0 16px 4px rgba(var(--nur),.6);opacity:0;transition:opacity .28s}
+.k:active,.k.on{background:var(--bosiq)}
+.k:active::after,.k.on::after{opacity:1;transition:none}
+.k[aria-busy=true]::after{opacity:1;animation:yugur 1.1s ease-in-out infinite alternate}
+@keyframes yugur{from{left:6%;right:66%}to{left:66%;right:6%}}
+.k:disabled{opacity:.45}
+
+.asosiy{display:flex;gap:10px;height:62px;flex:none}
+.asosiy .k{font-size:18px;font-weight:600}
+#k-yt{flex:1.12}
+#k-yt b{width:36px;height:26px;border-radius:8px;background:#ff2d20;display:grid;place-items:center;flex:none}
+#k-yt b svg{width:14px;height:14px;fill:#fff;stroke:#fff;stroke-width:2}
+#k-qidir{flex:1;font-weight:500}
+#k-qidir svg{width:21px;height:21px;color:var(--xira)}
+.qoshimcha{display:flex;gap:8px;height:42px;flex:none;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;touch-action:pan-x}
+.qoshimcha::-webkit-scrollbar{display:none}
+.qoshimcha .k{flex:1 0 auto;padding:0 18px;font-size:15px;border-radius:13px}
+
+/* Sensorli maydon: korpusning old paneli, ikki chetida yonadigan yashil plastina */
+.pad{position:relative;flex:1;min-height:170px;margin:6px 0;--gx:50%}
+.plita{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:var(--soniq);transition:background .4s,box-shadow .4s}
+.plita.t{top:0}.plita.p{bottom:0}
+.plita::after{content:"";position:absolute;inset:0;border-radius:3px;background:radial-gradient(130px 60px at var(--gx) 50%,#fff,rgba(255,255,255,0));opacity:0;transition:opacity .35s}
+.yuz{position:absolute;inset:6px 7px;background:linear-gradient(180deg,#2b2f37,#20232a);overflow:hidden;transition:box-shadow .4s}
+.yoniq .plita{background:linear-gradient(180deg,#eaff7a,#c9f52f);box-shadow:0 0 14px 1px rgba(var(--nur),.7),0 0 44px 4px rgba(var(--nur),.25)}
+.yoniq .yuz{box-shadow:inset 0 30px 30px -30px rgba(var(--nur),.75),inset 0 -30px 30px -30px rgba(var(--nur),.75)}
+.yoniq .pad.teg .plita::after{opacity:.95;transition:none}
+.yozuv{position:absolute;left:18px;top:20px;width:134px;height:auto;stroke:none;fill:#13161a;transition:fill .4s;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.09))}
+.yoniq .yozuv{fill:#8bcd22}
+.maydon{position:absolute;inset:0 52px 0 0;touch-action:none}
+.ishora{position:absolute;left:18px;right:62px;bottom:18px;color:var(--xira);font-size:14px;line-height:1.45;pointer-events:none;transition:opacity .6s}
+.ishora.ket{opacity:0}
+.tasma{position:absolute;right:0;top:0;bottom:0;width:52px;touch-action:none;display:grid;place-items:center}
+.tasma i{width:24px;height:calc(100% - 44px);background:repeating-linear-gradient(180deg,#0f1114 0 4px,transparent 4px 13px);background-position:0 var(--ty,0);-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);border-radius:2px}
+.yoniq .tasma i{background-image:repeating-linear-gradient(180deg,#5b8712 0 4px,transparent 4px 13px)}
+.yoniq .tasma.teg i{background-image:repeating-linear-gradient(180deg,#c9f52f 0 4px,transparent 4px 13px)}
+.strelka{position:absolute;inset:52px 0 12px;display:grid;place-items:center}
+.strelka div{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:8px;width:min(100% - 36px,(100vh - 520px)*1.2,300px);min-width:204px;height:min(100%,240px)}
+.strelka .k svg{width:26px;height:26px}
+.strelka .k:nth-child(1){grid-area:1/2}.strelka .k:nth-child(2){grid-area:2/1}.strelka .k:nth-child(3){grid-area:2/2;font-weight:600}.strelka .k:nth-child(4){grid-area:2/3}.strelka .k:nth-child(5){grid-area:3/2}
+#k-rejim{position:absolute;right:58px;top:10px;height:38px;padding:0 12px;border-radius:12px;font-size:14px;color:var(--xira);display:flex;align-items:center;gap:7px}
+#k-rejim svg{width:19px;height:19px}
+#k-rejim:active{color:var(--matn)}
+.strelkali #k-rejim{right:12px}
+
+.yol{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:56px;flex:none}
+.yol .k{flex-direction:column;gap:3px;font-size:12px;line-height:1.1;color:var(--xira)}
+.yol .k svg{width:22px;height:22px;color:var(--matn)}
+.media{display:flex;gap:8px;height:64px;flex:none;align-items:center}
+.media .k{height:56px;flex:1;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.media .k svg{width:26px;height:26px}
+#k-ijro{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f4cf86,var(--jez) 45%,var(--jez2));color:#231700;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+#k-ijro::after{display:none}
+#k-ijro:active{filter:brightness(.86)}
+#k-ijro svg{width:30px;height:30px;stroke-width:0;fill:currentColor}
+.media .ovoz{margin-left:8px}
+
+@media (max-width:350px){#k-rejim{font-size:0;gap:0}.yol .k{font-size:11px}}
+
+/* ---- Varaqlar va shakllar */
+.varaq{position:absolute;inset:0;max-width:520px;margin:0 auto;background:var(--fon);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(var(--t) + 6px) 20px calc(var(--b) + 28px);z-index:5}
+.varaq h1{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.varaq h2{font-size:17px;font-weight:600;margin:30px 0 10px}
+.varaq p{color:var(--xira);text-wrap:pretty}
+.tepa{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:12px}
+.tepa button{height:44px;padding:0 4px;color:var(--yashil);font-size:17px;font-weight:500}
+.maydoncha{display:block;margin-top:18px}
+.maydoncha>span{display:block;font-size:15px;font-weight:500;margin-bottom:7px}
+.maydoncha small,.izoh{display:block;color:var(--xira);font-size:14px;line-height:1.4;margin-top:7px}
+input[type=text],input[type=password],input[type=tel],textarea{width:100%;height:54px;padding:0 16px;font-size:18px;background:var(--panel2);border:1px solid var(--chiziq);border-radius:14px;outline:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+textarea{height:auto;min-height:188px;padding:13px 16px;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:none}
+input:focus,textarea:focus{border-color:var(--yashil)}
+.pin{text-align:center;letter-spacing:.42em;padding-left:calc(16px + .42em)!important;font-size:26px!important;font-weight:600;font-variant-numeric:tabular-nums}
+.katta{width:100%;height:56px;margin-top:22px;background:var(--yashil);color:#1a2200;font-size:18px;font-weight:600;border-radius:16px}
+.katta:active{filter:brightness(.88)}
+.katta:disabled{background:var(--tugma);color:var(--xira)}
+.ikki{display:flex;gap:10px}
+.ikki .k{flex:1;height:54px;font-size:16px;font-weight:500}
+.varaq>.k,.qator2{width:100%;height:54px;margin-top:10px;font-weight:500}
+.xato{color:var(--qizil)!important;font-size:15px;margin-top:14px;min-height:21px}
+.royxat{margin-top:10px;background:var(--panel2);border-radius:16px;overflow:hidden}
+.royxat>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:9px 16px;text-align:left;border-top:1px solid rgba(255,255,255,.06)}
+.royxat>:first-child{border-top:0}
+.royxat>button:active{background:var(--tugma)}
+.royxat .nom{flex:1;min-width:0;overflow-wrap:anywhere}
+.royxat .nom small{display:block;color:var(--xira);font-size:13.5px;line-height:1.35;margin-top:2px}
+.royxat .ong{color:var(--xira);font-size:15px;flex:none;display:flex;align-items:center;gap:8px}
+.royxat svg{width:20px;height:20px;color:var(--xira);flex:none}
+.royxat [aria-checked=true]{background:rgba(var(--nur),.09)}
+.nuqta{width:22px;height:22px;border-radius:50%;border:2px solid var(--chiziq);flex:none}
+[aria-checked=true]>.nuqta{border:7px solid var(--yashil)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--yashil) var(--q,40%),var(--chiziq) 0)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--chiziq)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--yashil)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}
+.kalit{width:52px;height:32px;border-radius:16px;background:var(--chiziq);position:relative;flex:none;transition:background .2s}
+.kalit::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true]>.kalit{background:#7fbf12}
+[aria-checked=true]>.kalit::after{transform:translateX(20px)}
+.tv{position:relative;aspect-ratio:16/9;margin-top:14px;background:linear-gradient(160deg,#3a4252,#20252f);border:3px solid #08090b;border-radius:8px;touch-action:none;overflow:hidden}
+.tv i{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:2px solid var(--yashil);background:rgba(var(--nur),.18)}
+.tv i::after{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--yashil)}
+.manzil{display:block;font-size:24px;font-weight:700;color:var(--yashil);margin:12px 0 4px;-webkit-user-select:all;user-select:all}
+.signal{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.signal i{width:4px;border-radius:1px;background:var(--chiziq)}
+.signal i:nth-child(1){height:5px}.signal i:nth-child(2){height:9px}.signal i:nth-child(3){height:14px}
+.signal[data-n="1"] i:nth-child(-n+1),.signal[data-n="2"] i:nth-child(-n+2),.signal[data-n="3"] i{background:var(--xira)}
+.markaz{display:flex;flex-direction:column;min-height:calc(100% - 44px);justify-content:center;padding-bottom:12vh}
+.markaz .yozuv{position:static;width:168px;margin-bottom:28px;fill:#8bcd22}
+.aylana{width:34px;height:34px;border-radius:50%;border:3px solid var(--chiziq);border-top-color:var(--yashil);animation:ayl .9s linear infinite;margin-bottom:20px}
+@keyframes ayl{to{transform:rotate(1turn)}}
+#xabar{position:absolute;left:20px;right:20px;bottom:calc(var(--b) + 90px);z-index:9;display:grid;place-items:center;pointer-events:none}
+#xabar p{max-width:420px;background:#f3f5ef;color:#15181c;padding:12px 18px;border-radius:14px;font-size:15px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+#xabar.bor p{opacity:1;transform:none}
+.parda{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.pastki{width:100%;max-width:520px;background:var(--panel);border-radius:22px 22px 0 0;padding:22px 20px calc(var(--b) + 18px)}
+.pastki h1{font-size:20px;font-weight:650;margin-bottom:6px}
+.pastki p{color:var(--xira);margin-bottom:16px}
+.pastki .k{width:100%;height:54px;margin-top:10px;font-weight:500;background:var(--bosiq)}
+@media (max-height:600px){#pult{gap:7px}.asosiy{height:52px}.qoshimcha{height:36px}.yol{height:48px}.media{height:56px}.media .k{height:48px}#k-ijro{width:56px;height:56px}.pad{min-height:140px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}.k[aria-busy=true]::after{left:14%;right:14%}}
+/* Namuna: pult tepasida kichik televizor */
+:root{--keng:min(100vw,520px);--th:clamp(120px,min(calc((var(--keng) - 28px)*.5625),calc(100dvh - 500px - var(--t) - var(--b))),300px);--tvh:calc(var(--t) + var(--th) + 40px)}
+#pult{inset:var(--tvh) 0 0;padding-top:0}
+#varaqlar{position:absolute;inset:var(--tvh) 0 0;pointer-events:none;z-index:5}
+#varaqlar>*{pointer-events:auto}
+#varaqlar .varaq{padding-top:0}
+.pad{min-height:150px}
+#tvjoy{position:absolute;left:0;right:0;top:0;height:var(--tvh);padding-top:calc(var(--t) + 8px);display:flex;flex-direction:column;align-items:center;gap:5px;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+#tvjoy small{font-size:13px;line-height:1.3;color:var(--xira)}
+#tv{position:relative;height:var(--th);aspect-ratio:16/9;border-radius:7px;background:#050607;padding:3px;box-shadow:0 0 0 1px #33373f,0 10px 34px rgba(var(--shu,60,90,140),.34);transition:box-shadow .8s}
+#ekran{position:absolute;inset:3px;border-radius:4px;overflow:hidden;container-type:size;background:#0d1420;color:#fff}
+#ekran>*{position:absolute;inset:0;font-size:3.1cqw;line-height:1.25}
+#ekran svg{stroke:none}
+#kursor{position:absolute;left:50%;top:55%;width:4.6%;fill:#fff;stroke:#111;stroke-width:1.4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));pointer-events:none;z-index:4}
+.stol{background:linear-gradient(160deg,#1c3a63,#29517c 45%,#c0705c 100%)}
+.stol>svg{position:absolute;inset:0;width:100%;height:100%}
+.dok{position:absolute;left:0;right:0;bottom:0;height:12%;background:rgba(12,16,24,.72);display:flex;align-items:center;justify-content:center;gap:2.4cqw}
+.dok time{position:absolute;right:2.5cqw;font-size:2.8cqw}
+.ilova{width:6.2cqw;height:6.2cqw;border-radius:1.7cqw;display:grid;place-items:center}
+.ilova svg{width:62%;height:62%;fill:#fff}
+.ilova.yt{background:#ff2d20}.ilova.br{background:#3b82f6}.ilova.fl{background:#f0a31c}
+#ekran .ust:not(.tur>*),#ekran .ust .rasm{outline:.55cqw solid rgba(255,255,255,.85);outline-offset:.5cqw}
+.oynacha{position:absolute;inset:0 0 12%;background:#111418;display:flex;flex-direction:column}
+.manzilq{flex:none;height:9.5cqw;display:flex;align-items:center;gap:2cqw;padding:0 2.5cqw;background:#23272e}
+.manzilq div{flex:1;height:6cqw;border-radius:3cqw;background:#101317;padding:0 2.4cqw;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-size:3cqw;color:#dfe4ea}
+.manzilq .fokus{box-shadow:inset 0 0 0 .5cqw #6ea8ff}
+.manzilq .fokus::after{content:"";width:.4cqw;height:3.4cqw;background:#fff;margin-left:.4cqw;animation:mil 1s steps(2) infinite}
+@keyframes mil{50%{opacity:0}}
+.tana{flex:1;min-height:0;position:relative;overflow:hidden}
+.tarkib{position:absolute;left:0;right:0;top:0;padding:2.4cqw;transition:transform .16s linear}
+.tarkib h3{font-size:3.6cqw;font-weight:600;margin:0 0 2cqw}
+.tur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw}
+.tur>div{min-width:0}
+.tur .rasm{position:relative;aspect-ratio:16/9;border-radius:1.4cqw;overflow:hidden}
+.tur .rasm svg{width:100%;height:100%;display:block}
+.tur .rasm i{position:absolute;right:.8cqw;bottom:.8cqw;background:rgba(0,0,0,.78);font:500 2.2cqw/1 inherit;font-size:2.2cqw;padding:.5cqw .8cqw;border-radius:.6cqw;font-style:normal}
+.tur p{font-size:2.7cqw;margin-top:1cqw;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.film{position:absolute;inset:0;background:#000;overflow:hidden}
+.film>svg{position:absolute;inset:0;width:100%;height:100%;animation:yur 22s ease-in-out infinite alternate;animation-play-state:paused}
+.film.on>svg{animation-play-state:running}
+@keyframes yur{from{transform:scale(1.02)}to{transform:scale(1.22) translate(-3%,2%)}}
+.film .past{position:absolute;left:0;right:0;bottom:0;padding:5cqw 2.6cqw 2cqw;background:linear-gradient(transparent,rgba(0,0,0,.75));display:grid;gap:1.2cqw}
+.chiziqcha{height:.9cqw;border-radius:1cqw;background:rgba(255,255,255,.35)}
+.chiziqcha i{display:block;height:100%;border-radius:1cqw;background:#ff2d20}
+.film b{font-weight:600;font-size:3cqw;display:flex;justify-content:space-between;gap:3cqw}
+.toxta{position:absolute;left:50%;top:44%;width:13cqw;height:13cqw;margin:-6.5cqw;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.toxta svg{width:50%;height:50%;fill:#fff}
+.film.on .toxta{display:none}
+.izla{background:rgba(8,12,20,.62);display:grid;place-items:start center;padding-top:12cqw}
+.izla div{width:58%;background:#1d222b;border-radius:3cqw;padding:2.4cqw 3cqw;font-size:3.6cqw;min-height:9cqw;display:flex;align-items:center;color:#fff}
+.izla div::after{content:"";width:.4cqw;height:4cqw;background:#fff;margin-left:.5cqw;animation:mil 1s steps(2) infinite}
+.kartalar{background:rgba(8,12,20,.72);display:flex;align-items:center;justify-content:center;gap:4cqw;padding-bottom:6cqw}
+.kartalar>div{width:30%;font-size:3cqw;text-align:center}
+.kartalar .rasm{aspect-ratio:16/10;border-radius:1.8cqw;overflow:hidden;margin-bottom:1.6cqw;display:grid;place-items:center;background:#161b23}
+.kartalar .rasm>svg{width:100%;height:100%}
+.papka{display:grid;grid-template-columns:repeat(4,1fr);gap:4cqw;padding:5cqw;text-align:center;font-size:3cqw}
+.papka svg{width:11cqw;height:11cqw;fill:#f0a31c;display:block;margin:0 auto 1cqw}
+#ovoz{position:absolute;right:4%;top:50%;height:46%;width:2.2%;margin-top:-13%;border-radius:9px;background:rgba(20,24,30,.8);overflow:hidden;opacity:0;transition:opacity .3s;z-index:5;inset-inline-start:auto}
+#ovoz.bor{opacity:1}
+#ovoz i{position:absolute;left:0;right:0;bottom:0;background:#fff}
+@media (max-height:739px){#qoshimcha{display:none}:root{--th:clamp(120px,min(calc((var(--keng) - 28px)*.5625),calc(100dvh - 448px - var(--t) - var(--b))),300px)}}
+@media (min-width:900px) and (min-height:560px){
+  :root{--tvh:0px;--th:min(calc((100vw - 500px)*.5625),calc(100dvh - 120px))}
+  #pult,#varaqlar{left:auto;right:24px;width:400px;margin:0;top:16px}
+  #tvjoy{right:440px;height:auto;bottom:0;justify-content:center;padding:0;gap:14px}
+  #qoshimcha{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.film>svg,.manzilq .fokus::after,.izla div::after{animation:none}}
+</style>
+</head>
+<body>
+
+<section id="tvjoy"><div id="tv" role="img" aria-label="Namuna televizor"><div id="ekran"></div><svg id="kursor" viewBox="0 0 24 24"><path d="M5 2l14 11.500-6.400.8L16 21l-3 1.300-3.300-6.900L5 20z"/></svg><div id="ovoz"><i style="height:40%"></i></div></div><small>Namuna: televizor va S22 taqlid qilingan</small></section>
+<main id="pult" class="korinish" hidden>
+  <header class="bosh">
+    <button class="ikon" id="k-quvvat" aria-label="Uxlatish va uygʻotish"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0"/></svg></button>
+    <button class="holat" id="holat" aria-live="polite"><i></i><span>Ulanyapti…</span></button>
+    <button class="ikon" id="k-sozlama" aria-label="Sozlamalar"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <div class="asosiy">
+    <button class="k" id="k-yt"><b><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></b>YouTube</button>
+    <button class="k" id="k-qidir"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Qidirish</button>
+  </div>
+  <nav class="qoshimcha" id="qoshimcha" aria-label="Tugmalar"></nav>
+  <section class="pad" id="pad">
+    <i class="plita t"></i>
+    <div class="yuz">
+      <div class="maydon" id="maydon" aria-label="Sensorli maydon"></div>
+      <svg class="yozuv" viewBox="0 0 165.8 20" aria-hidden="true"><use href="#logo"/></svg>
+      <p class="ishora" id="ishora">Barmoqni surib koʻrsatkichni yuriting, bosish uchun tegib oling. Oʻngdagi tirqishlar sahifani aylantiradi.</p>
+      <div class="tasma" id="tasma" aria-label="Sahifani aylantirish"><i></i></div>
+      <div class="strelka" id="strelka" hidden><div>
+        <button class="k" data-t="key:UP" data-q aria-label="Tepaga"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="k" data-t="key:LEFT" data-q aria-label="Chapga"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="k" data-t="key:ENTER">OK</button>
+        <button class="k" data-t="key:RIGHT" data-q aria-label="Oʻngga"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="k" data-t="key:DOWN" data-q aria-label="Pastga"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div></div>
+      <button id="k-rejim"></button>
+    </div>
+    <i class="plita p"></i>
+  </section>
+  <div class="yol">
+    <button class="k" data-t="run:back"><svg viewBox="0 0 24 24"><path d="M9 5L3.5 10.5 9 16M4 10.5h10.5a5.5 5.5 0 0 1 0 11H12" transform="translate(0 -1)"/></svg>Orqaga</button>
+    <button class="k" data-t="run:home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5H4z"/></svg>Bosh ekran</button>
+    <button class="k" data-t="run:apps"><svg viewBox="0 0 24 24"><rect x="4" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M8.5 5.5A1.5 1.5 0 0 1 10 4h8.5A1.5 1.5 0 0 1 20 5.5V14a1.5 1.5 0 0 1-1.5 1.5"/></svg>Ilovalar</button>
+    <button class="k" data-t="run:full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Toʻliq ekran</button>
+  </div>
+  <div class="media">
+    <button class="k" data-t="run:back10" data-q aria-label="10 soniya orqaga">−10</button>
+    <button class="k" id="k-ijro" data-t="med:PLAY" aria-label="Ijro yoki pauza"><svg viewBox="0 0 24 24"><path d="M4 5.2v13.6L13.4 12zM15 5.5h2.4v13H15zM19 5.5h2.4v13H19z"/></svg></button>
+    <button class="k" data-t="run:fwd10" data-q aria-label="10 soniya oldinga">+10</button>
+    <button class="k ovoz" data-t="med:VOL_DOWN" data-q aria-label="Ovozni pasaytirish"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.2L12 19V5L7.2 9.5zM15.5 12h5.5"/></svg></button>
+    <button class="k" data-t="med:VOL_UP" data-q aria-label="Ovozni koʻtarish"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.2L12 19V5L7.2 9.5zM15.5 12h5.5M18.25 9.25v5.5"/></svg></button>
+  </div>
+</main>
+
+<div id="varaqlar"></div>
+<div id="xabar" role="status"><p></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="logo" d="M4.4 19.7 4.6 19.4 12.1 2.6 11.8 1.3 11.5 1.1 9 0 7.7 0.3 7.5 0.6 0 17.4 0.3 18.7 0.6 18.9 3.1 20zM13.9 19.7 14.1 19.4 21.6 2.6 21.3 1.3 21 1.1 18.5 0 17.2 0.3 17 0.6 9.5 17.4 9.8 18.7 10.1 18.9 12.6 20zM23.4 19.7 23.6 19.4 31.1 2.6 30.9 1.3 30.6 1.1 28 0 26.8 0.3 26.6 0.6 19.1 17.4 19.3 18.7 19.6 18.9 22.2 20zM43.3 2.4 39.6 2.4 39.6 17.6 43.3 17.6zM51.1 11.3 52.7 9 52.9 7.6 52.9 7 52.1 4.3 49.8 2.7 48.4 2.4 45.7 2.4 45.7 12.1 48.4 12.1zM62.5 13.8 61.9 13.6 60.7 11.5 60.7 8.5 61 7.3 62.5 6.4 62.5 2.4 59.7 3.2 57.8 5.2 57 7.9 57 12.1 57.8 14.8 59.7 16.8 62.5 17.6zM67.6 16.8 69.6 14.8 70.3 12.1 70.3 7.9 69.6 5.2 67.6 3.2 64.9 2.4 64.9 6.2 65.5 6.4 66.7 8.5 66.7 11.5 66.4 12.7 64.9 13.6 64.9 17.6zM78.1 2.4 74.4 2.4 74.4 17.6 78.1 17.6zM81.3 10 88.6 2.4 84 2.4 80.5 6.1 80.5 13.9 84 17.6 88.6 17.6zM97.3 13.8 96.7 13.6 95.5 11.5 95.5 8.5 95.8 7.3 97.3 6.4 97.3 2.4 94.5 3.2 92.6 5.2 91.8 7.9 91.8 12.1 92.6 14.8 94.5 16.8 97.3 17.6zM102.4 16.8 104.4 14.8 105.1 12.1 105.1 7.9 104.4 5.2 102.4 3.2 99.7 2.4 99.7 6.2 100.3 6.4 101.5 8.5 101.5 11.5 101.2 12.7 99.7 13.6 99.7 17.6zM120.4 2.4 116.8 2.4 116.8 17.6 120.4 17.6zM127.4 16.8 129.4 14.8 130.1 12.1 130.1 7.9 129.4 5.2 127.4 3.2 124.7 2.4 122.8 2.4 122.8 6.1 123.8 6.1 125.1 6.4 126.5 8.8 126.5 11.2 126.1 12.6 123.8 13.9 122.8 13.9 122.8 17.6 124.7 17.6zM139.6 13.8 139 13.6 137.8 11.5 137.8 8.5 138.1 7.3 139.6 6.4 139.6 2.4 136.9 3.2 134.9 5.2 134.2 7.9 134.2 12.1 134.9 14.8 136.9 16.8 139.6 17.6zM144.8 16.8 146.8 14.8 147.5 12.1 147.5 7.9 146.8 5.2 144.8 3.2 142.1 2.4 142.1 6.2 142.7 6.4 143.9 8.5 143.9 11.5 143.6 12.7 142.1 13.6 142.1 17.6zM155.2 2.4 151.6 2.4 151.6 17.6 155.2 17.6zM158.5 10 165.8 2.4 161.1 2.4 157.6 6.1 157.6 13.9 161.1 17.6 165.8 17.6z"/></svg>
+
+<script>
+'use strict';
+/* Namuna: haqiqiy qurilma oʻrnida ishlaydigan soxta Poko Dok va televizor.
+   Pult kodi oʻzgarmagan, u shu yerga WebSocket oʻrniga ulanadi. */
+{
+const q = s => document.querySelector(s), esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const cfg = {"name": "Poko Dok", "speed": 1.2, "natural": true, "actions": [{"id": "youtube", "name": "YouTube", "show": true, "steps": ["key META+B", "wait 1800", "key CTRL+L", "wait 300", "text youtube.com", "key ENTER"]}, {"id": "browser", "name": "Brauzer", "show": true, "steps": ["key META+B"]}, {"id": "files", "name": "Fayllar", "show": true, "steps": ["key META", "wait 900", "text my files", "wait 700", "key ENTER"]}, {"id": "yt_search", "name": "YouTube qidiruvi", "show": false, "steps": ["key META+B", "wait 1500", "key CTRL+L", "wait 300", "text youtube.com/results?search_query=", "url {q}", "key ENTER"]}, {"id": "back10", "name": "10 soniya orqaga", "show": false, "steps": ["key J"]}, {"id": "fwd10", "name": "10 soniya oldinga", "show": false, "steps": ["key L"]}, {"id": "full", "name": "Toʻliq ekran", "show": false, "steps": ["key F"]}, {"id": "home", "name": "Bosh ekran", "show": false, "steps": ["key META+ENTER"]}, {"id": "back", "name": "Orqaga", "show": false, "steps": ["media BACK"]}, {"id": "apps", "name": "Ochiq ilovalar", "show": false, "steps": ["key META+TAB"]}]};
+const sv = (ich, fon) => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${++sv.n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fon[0]}"/><stop offset="1" stop-color="${fon[1]}"/></linearGradient></defs><path fill="url(#g${sv.n})" d="M0 0h160v90H0z"/>${ich}</svg>`;
+sv.n = 0;
+const uy = (x, y, w, r) => `<path fill="${r}" d="M${x} ${y}h${w}v90h-${w}z"/>` + Array.from({ length: Math.floor((86 - y) / 8) }, (_, i) => Array.from({ length: Math.floor(w / 6) }, (_, j) => (i * 7 + j * 5 + x) % 3 ? `<path fill="#ffd98a" d="M${x + 2 + j * 6} ${y + 4 + i * 8}h3v4h-3z"/>` : '').join('')).join('');
+const SAHNA = {
+  tog: () => sv('<circle cx="112" cy="34" r="11" fill="#fff3c9"/><path fill="#8d86b8" d="M0 62l26-24 20 15 28-31 30 30 22-17 34 27v28H0z"/><path fill="#f7f3ff" d="M74 22l11 11-6 1-4-3-5 5-4-5z"/><path fill="#51588d" d="M0 74l34-22 26 17 30-24 34 26 36-15v34H0z"/><path fill="#273257" d="M0 84l40-14 44 12 42-13 34 11v10H0z"/>', ['#f7b27a', '#f6dcc0']),
+  dengiz: () => sv('<circle cx="80" cy="42" r="14" fill="#fff0b8"/><path fill="#0f7d92" d="M0 48h160v42H0z"/><path fill="#ffe9a8" opacity=".75" d="M70 50h20l3 5H67zM64 60h32l4 5H60zM56 72h48l6 7H50z"/><path fill="#0b5f73" d="M0 66q20-6 40 0t40 0 40 0 40 0v24H0z" opacity=".6"/><path fill="#f7f7f0" d="M118 47l3-20 13 17zM114 47h24l-4 6h-16z"/>', ['#3bb6c9', '#ffd9a0']),
+  shahar: () => sv('<circle cx="128" cy="18" r="8" fill="#f3ecd2"/>' + uy(4, 42, 22, '#1d2750') + uy(30, 26, 18, '#26326a') + uy(52, 50, 26, '#1a2348') + uy(82, 18, 20, '#2b3876') + uy(106, 40, 24, '#1d2750') + uy(134, 32, 20, '#232f62'), ['#141c44', '#6a4a86']),
+  palov: () => sv('<circle cx="80" cy="47" r="40" fill="#5b2f1b" opacity=".35"/><circle cx="80" cy="45" r="39" fill="#f4f1e8"/><circle cx="80" cy="45" r="33" fill="#2f6db0"/><circle cx="80" cy="45" r="30" fill="#f4f1e8"/><path fill="#e9b949" d="M54 47q2-24 27-24t26 24q-3 20-27 20T54 47z"/><path stroke="#e8772e" stroke-width="2.6" stroke-linecap="round" d="M64 40l8 3M76 33l9 1M92 38l6 6M68 54l9-2M84 58l9-3M88 47l7 2M71 47l6-4"/><path fill="#7a3f22" d="M74 38q8-6 14 0t-2 10q-9 3-13-3zM88 52q6-3 8 2t-6 6-6-4z"/><circle cx="66" cy="60" r="3.4" fill="#f7efe0"/>', ['#b0623a', '#8b4526']),
+  futbol: () => sv(Array.from({ length: 5 }, (_, i) => `<path fill="#2f9d4b" d="M${i * 32} 0h16v90h-16z"/>`).join('') + '<path fill="none" stroke="#fff" stroke-width="1.6" d="M80 0v90M80 25a20 20 0 1 0 .1 0M0 20h24v50H0M160 20h-24v50h24"/><circle cx="103" cy="52" r="6" fill="#fff"/><path fill="#1b1b1b" d="M103 49l3 2-1 3.4h-4L100 51z"/>', ['#278a40', '#278a40']),
+  gitara: () => sv('<path fill="#7b3f1d" d="M42 90q-20-18-4-38 11-13 26-6 10 4 18-2 14-10 24 6 9 16-6 27-5 4-6 13z"/><path fill="#d98d43" d="M46 90q-17-16-3-34 9-11 21-5 12 5 21-1 11-7 18 5 7 13-6 22-6 5-7 13z"/><circle cx="74" cy="65" r="9" fill="#3a1c0c"/><path fill="#3a1c0c" d="M76 60L142 6l6 7-67 55z"/><path stroke="#f7e3bf" stroke-width=".7" d="M60 78L143 8M62 80L145 10M64 82L147 12"/>', ['#f0c27a', '#c9743c']),
+  registon: () => sv([12, 60, 108].map((x, i) => `<path fill="#c99a5b" d="M${x} ${i === 1 ? 26 : 32}h40v60h-40z"/><path fill="#1f7fa8" d="M${x + 4} ${i === 1 ? 30 : 36}h32v54h-32z"/><path fill="#5d3f22" d="M${x + 10} 90V${i === 1 ? 56 : 58}q0-13 10-18 10 5 10 18v32z"/>`).join('') + '<path fill="#22a0bd" d="M4 40q4-9 8 0v50H4zM148 40q4-9 8 0v50h-8zM52 44q4-8 8 0v46h-8zM100 44q4-8 8 0v46h-8z"/>', ['#7cc0ea', '#f3e3c3']),
+  yomgir: () => sv('<path fill="#27434a" d="M0 60q30-22 60-6t60-8 40 6v38H0z"/><path fill="#182c33" d="M0 74q40-14 80-2t80-4v22H0z"/>' + Array.from({ length: 34 }, (_, i) => `<path stroke="#bfe0e6" stroke-width=".8" opacity=".7" d="M${(i * 37) % 160} ${(i * 23) % 84}l-2.5 8"/>`).join('') + '<path fill="none" stroke="#0e1a1f" stroke-width="5" d="M2 2h156v86H2zM80 2v86"/>', ['#5f8790', '#365560']),
+  kosmos: () => sv(Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 47) % 160}" cy="${(i * 29) % 90}" r="${i % 3 ? .6 : 1}" fill="#fff"/>`).join('') + '<circle cx="98" cy="48" r="24" fill="#e39a5b"/><path fill="#c9753f" d="M75 42q22 8 46-3l1 7q-24 10-48 3zM78 59q20 6 41-3l-4 8q-17 6-33 1z"/><path fill="none" stroke="#f3d9a6" stroke-width="3" d="M62 60q30 6 74-24"/>', ['#0a0d24', '#28164a']),
+};
+const VIDEO = [['Chimyon togʻlarida bir kun', '24:10', 'tog'], ['Dengiz toʻlqini, uyqu uchun', '58:00', 'dengiz'], ['Tungi shahar sayri', '31:42', 'shahar'], ['Toʻy oshi, toʻliq retsept', '18:25', 'palov'], ['Oyning eng chiroyli gollari', '9:06', 'futbol'], ['Gitara darsi, 1-qism', '14:33', 'gitara'], ['Registon maydoni tarixi', '27:51', 'registon'], ['Yomgʻir ovozi, 1 soat', '60:00', 'yomgir'], ['Quyosh tizimiga sayohat', '42:17', 'kosmos']];
+const RANG = { tog: '246,190,140', dengiz: '60,182,201', shahar: '106,74,134', palov: '176,98,58', futbol: '60,180,90', gitara: '224,160,90', registon: '124,192,234', yomgir: '95,135,144', kosmos: '90,60,150' };
+const I = { yt: 'M7 4l13 8-13 8z', br: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 0 1 6 3.4h-6A3.6 3.6 0 0 0 8.7 10L6.9 7.2A7 7 0 0 1 12 5zm0 4.9a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM5.6 9.2L8.9 14a3.6 3.6 0 0 0 3.4 1.6L10.600 18.900A7 7 0 0 1 5.600 9.200z', fl: 'M3 5h7l2 3h9v11H3z' };
+const ik = (k, g) => `<div class="ilova ${k}" data-g="${g}"><svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg></div>`;
+
+let x = 50, y = 60, ovoz = 40, ovozT, band = false, tanl = -1, siljish = 0;
+let app = 'stol', bet = { t: 'bosh' }, manzil = '', fokus = false, izla = null, tarix = [], ochilgan = [];
+const ek = q('#ekran'), kur = q('#kursor');
+
+function sahifa() {
+  if (bet.t === 'vid') return kino();
+  if (bet.t === 'bosh') return '';
+  const r = bet.t === 'nat' ? [...VIDEO].sort((a, b) => mos(b, bet.q) - mos(a, bet.q)) : VIDEO;
+  return `<div class="tarkib" style="transform:translateY(${-siljish}cqw)">${bet.t === 'nat' ? `<h3>«${esc(bet.q)}» boʻyicha topildi</h3>` : ''}<div class="tur">${r.map(v => `<div data-g="v${VIDEO.indexOf(v)}"><div class="rasm">${SAHNA[v[2]]()}<i>${v[1]}</i></div><p>${v[0]}</p></div>`).join('')}</div></div>`;
+}
+const mos = (v, s) => s.toLowerCase().split(/\s+/).filter(z => z.length > 2 && v[0].toLowerCase().includes(z)).length;
+const vaqt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const uzun = v => { const [m, s] = v[1].split(':').map(Number); return m * 60 + s; };
+function kino() {
+  const v = VIDEO[bet.i];
+  return `<div class="film ${bet.on ? 'on' : ''}" data-g="ijro">${SAHNA[v[2]]()}<div class="toxta"><svg viewBox="0 0 24 24"><path d="${I.yt}"/></svg></div><div class="past"><b><span>${v[0]}</span><span id="vq"></span></b><div class="chiziqcha"><i id="chq"></i></div></div></div>`;
+}
+function chiz() {
+  const v = bet.t === 'vid' && app === 'br' ? VIDEO[bet.i][2] : '';
+  q('#tv').style.setProperty('--shu', RANG[v] || '60,90,140');
+  const dok = `<div class="dok">${ik('yt', 'yt')}${ik('br', 'br')}${ik('fl', 'fl')}<time>${new Date().toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit', hour12: false })}</time></div>`;
+  let h = `<div class="stol"><svg viewBox="0 0 160 90" preserveAspectRatio="none"><path fill="#fff" opacity=".07" d="M0 70Q50 30 90 52t70-34v72H0z"/><path fill="#0d1730" opacity=".35" d="M0 84q44-26 84-10t76-18v34H0z"/></svg>${dok}</div>`;
+  if (app === 'br' && bet.t === 'vid' && bet.full) h = `<div>${kino()}</div>`;
+  else if (app === 'br') h += `<div><div class="oynacha"><div class="manzilq"><div class="${fokus ? 'fokus' : ''}">${esc(manzil) || (fokus ? '' : 'Manzil yoki qidiruv')}</div></div><div class="tana">${sahifa()}</div></div></div>`;
+  else if (app === 'fl') h += `<div><div class="oynacha"><div class="manzilq"><span>Fayllar</span></div><div class="papka">${['Rasmlar', 'Videolar', 'Musiqa', 'Yuklamalar'].map(n => `<div><svg viewBox="0 0 24 24"><path d="${I.fl}"/></svg>${n}</div>`).join('')}</div></div></div>`;
+  if (app === 'oyna') h += `<div class="kartalar">${ochilgan.length ? ochilgan.map(a => `<div data-g="${a === 'br' ? 'davom' : 'fl'}"><div class="rasm">${a === 'br' ? (bet.t === 'vid' ? SAHNA[VIDEO[bet.i][2]]() : ik('br', 'davom')) : ik('fl', 'fl')}</div>${a === 'br' ? 'Brauzer' : 'Fayllar'}</div>`).join('') : 'Ochiq ilova yoʻq'}</div>`;
+  if (izla !== null) h += `<div class="izla"><div>${esc(izla)}</div></div>`;
+  ek.innerHTML = h;
+  vaqtChiz(); ustida();
+}
+function vaqtChiz() {
+  const a = q('#vq'), v = VIDEO[bet.i];
+  if (!a) return;
+  a.textContent = `${vaqt(bet.s)} / ${v[1]}`; q('#chq').style.width = bet.s / uzun(v) * 100 + '%';
+}
+const tagida = () => { const r = ek.getBoundingClientRect(); for (const e of document.elementsFromPoint(r.left + r.width * x / 100, r.top + r.height * y / 100)) { const g = e.closest('#ekran [data-g]'); if (g) return g; } return null; };
+function ustida() {
+  for (const e of ek.querySelectorAll('.ust')) e.classList.remove('ust');
+  const g = tanl >= 0 ? ek.querySelectorAll('.tur [data-g]')[tanl] : tagida();
+  if (g && g.dataset.g !== 'ijro') g.classList.add('ust');
+}
+function yur(dx, dy) {
+  const r = ek.getBoundingClientRect(), k = 1920 / r.width;   // televizorda 1920 nuqta
+  x = Math.min(99.5, Math.max(0, x + dx * 1.6 / k / r.width * 100)); y = Math.min(99, Math.max(0, y + dy * 1.6 / k / r.height * 100));
+  kur.style.left = x + '%'; kur.style.top = y + '%'; tanl = -1; ustida();
+}
+function ochilsin(a) { app = a; izla = null; if (a === 'br' || a === 'fl') ochilgan = [a, ...ochilgan.filter(z => z !== a)]; }
+function ot(b, m) { tarix.push([bet, manzil]); bet = b; manzil = m; siljish = 0; tanl = -1; fokus = false; }
+function harakat(g) {
+  if (g === 'yt') { ochilsin('br'); ot({ t: 'yt' }, 'youtube.com'); } else if (g === 'br') { ochilsin('br'); ot({ t: 'bosh' }, ''); } else if (g === 'fl') ochilsin('fl'); else if (g === 'davom') ochilsin('br');
+  else if (g === 'ijro') bet.on = !bet.on;
+  else if (g[0] === 'v') ot({ t: 'vid', i: +g.slice(1), s: 0, on: true, full: false }, 'youtube.com/watch');
+}
+function bos(b) {
+  if (b === 2) return;
+  if (b === 4) return tugma('ENTER');
+  const g = tagida();
+  if (izla !== null && !g) izla = null; else if (g) harakat(g.dataset.g);
+  chiz();
+}
+function kir(m) {
+  const s = m.trim(), n = s.match(/^youtube\.com\/results\?search_query=(.*)$/);
+  if (n) ot({ t: 'nat', q: n[1] }, s); else if (/youtube\.com/.test(s)) ot({ t: 'yt' }, s); else if (s) ot({ t: 'nat', q: s }, s);
+}
+function tugma(k) {
+  const kino = app === 'br' && bet.t === 'vid' && !fokus && izla === null, tur = ek.querySelectorAll('.tur [data-g]').length;
+  if (k === 'META+B') { ochilsin('br'); ot({ t: 'bosh' }, ''); }
+  else if (k === 'META') izla = izla === null ? '' : null;
+  else if (k === 'META+ENTER') { izla = null; app = 'stol'; }
+  else if (k === 'META+TAB') { izla = null; app = 'oyna'; }
+  else if (k === 'CTRL+L') { if (app === 'br') { fokus = true; manzil = ''; if (bet.full) bet.full = false; } }
+  else if (k === 'ENTER') {
+    if (izla !== null) { const s = izla.toLowerCase(); izla = null; if (/you/.test(s)) harakat('yt'); else if (/file|fayl/.test(s)) harakat('fl'); else if (/bra|chrome|internet/.test(s)) harakat('br'); }
+    else if (fokus) kir(manzil); else if (tanl >= 0) harakat(ek.querySelectorAll('.tur [data-g]')[tanl].dataset.g);
+  }
+  else if (k === 'BACKSPACE') { if (izla) izla = izla.slice(0, -1); else if (fokus) manzil = manzil.slice(0, -1); }
+  else if (k === 'ESC') { if (izla !== null) izla = null; else if (bet.full) bet.full = false; }
+  else if (kino && k === 'F') bet.full = !bet.full;
+  else if (kino && (k === 'J' || k === 'L' || k === 'LEFT' || k === 'RIGHT')) bet.s = Math.min(uzun(VIDEO[bet.i]), Math.max(0, bet.s + (k === 'J' ? -10 : k === 'L' ? 10 : k === 'LEFT' ? -5 : 5)));
+  else if (kino && (k === 'SPACE' || k === 'K')) bet.on = !bet.on;
+  else if (kino && (k === 'UP' || k === 'DOWN')) media(k === 'UP' ? 'VOL_UP' : 'VOL_DOWN');
+  else if (tur && /^(UP|DOWN|LEFT|RIGHT)$/.test(k)) { tanl = tanl < 0 ? 0 : Math.min(tur - 1, Math.max(0, tanl + { UP: -3, DOWN: 3, LEFT: -1, RIGHT: 1 }[k])); siljish = Math.max(0, Math.floor(tanl / 3) - 1) * 26; }
+  chiz();
+}
+function media(k) {
+  if (k === 'VOL_UP' || k === 'VOL_DOWN' || k === 'MUTE') {
+    ovoz = k === 'MUTE' ? 0 : Math.min(100, Math.max(0, ovoz + (k === 'VOL_UP' ? 6 : -6)));
+    q('#ovoz i').style.height = ovoz + '%'; q('#ovoz').className = 'bor'; clearTimeout(ovozT); ovozT = setTimeout(() => { q('#ovoz').className = ''; }, 1400); return;
+  }
+  if (k === 'PLAY' && bet.t === 'vid') bet.on = !bet.on;
+  else if (k === 'HOME') { app = 'stol'; izla = null; }
+  else if (k === 'BACK') { if (izla !== null) izla = null; else if (app === 'oyna') app = 'stol'; else if (bet.full) bet.full = false; else if (app === 'br' && tarix.length && tarix.at(-1)[0].t !== 'bosh') [bet, manzil] = tarix.pop(); else app = 'stol'; siljish = 0; }
+  chiz();
+}
+function yoz(s) { if (izla !== null) izla += s; else if (fokus) manzil += s; chiz(); }
+function aylan(n) { if (app !== 'br' || bet.t === 'vid' || bet.t === 'bosh') return; siljish = Math.min(38, Math.max(0, siljish - n * 5)); const t = ek.querySelector('.tarkib'); if (t) t.style.transform = `translateY(${-siljish}cqw)`; setTimeout(ustida, 180); }
+
+/* Tugma qadamlari: haqiqiy qurilmadagi kabi navbat bilan bajariladi */
+const uyqu = ms => new Promise(r => setTimeout(r, ms));
+async function bajar(qadamlar, savol) {
+  for (const s of qadamlar) {
+    const [b, ...r] = s.split(' '), a = r.join(' ').replaceAll('{q}', savol || '');
+    if (b === 'wait') await uyqu(Math.min(+a, 10000));
+    else if (b === 'key') { tugma(a.toUpperCase()); await uyqu(40); }
+    else if (b === 'text' || b === 'url') for (const h of a) { yoz(h); await uyqu(22); }
+    else if (b === 'media') media(a.toUpperCase());
+    else if (b === 'tap' || b === 'hold') { [x, y] = a.split(' ').map(Number); kur.style.left = x + '%'; kur.style.top = y + '%'; bos(1); await uyqu(80); }
+    else if (b === 'click') bos(1);
+    else if (b === 'wheel') aylan(+a);
+    else if (b === 'move') yur(...a.split(' ').map(Number));
+  }
+}
+const QADAM = /^(key|text|url|media|system|wait|tap|hold|swipe|move|click|wheel)( |$)/;
+
+window.POKO_DEMO = () => {
+  const ber = m => setTimeout(() => { if (s.readyState === 1 && s.onmessage) s.onmessage({ data: JSON.stringify(m) }); }, 25);
+  const holat = () => ber({ t: 'st', usb: 1, busy: band, rssi: -51, ip: '192.168.1.57' });
+  const ish = async (id, qadamlar, savol) => { if (band) return ber({ t: 'err', id, err: 'Oldingi buyruq hali tugamadi.' }); band = true; if (qadamlar.length > 1) holat(); await bajar(qadamlar, savol); band = false; ber({ t: 'done', id }); holat(); };
+  const s = { readyState: 0, close() { s.readyState = 3; clearInterval(soat); }, send(j) {
+    const m = JSON.parse(j), { id } = m;
+    if (m.t === 'hello') { ber({ t: 'hello', ok: true, ver: '1.0.0', board: 'devkit', relays: false, cfg }); holat(); }
+    else if (m.t === 'mv') yur(m.x, m.y);
+    else if (m.t === 'wh') aylan(m.y);
+    else if (m.t === 'ck') { bos(m.b); ber({ t: 'done', id }); }
+    else if (m.t === 'key') { tugma(m.k); ber({ t: 'done', id }); }
+    else if (m.t === 'med') { media(m.k); ber({ t: 'done', id }); }
+    else if (m.t === 'txt') { yoz(m.s); if (m.enter) tugma('ENTER'); ber({ t: 'done', id }); }
+    else if (m.t === 'run') ish(id, (cfg.actions.find(a => a.id === m.a) || { steps: [] }).steps, m.q);
+    else if (m.t === 'try') { const i = m.steps.findIndex(z => !QADAM.test(z)); if (i < 0) ish(id, m.steps, m.q); else ber({ t: 'err', id, err: `${i + 1}-qator tushunarsiz: ${m.steps[i]}` }); }
+    else if (m.t === 'cfg') { for (const a of m.cfg.actions) { const i = a.steps.findIndex(z => !QADAM.test(z)); if (i >= 0) return ber({ t: 'err', id, err: `«${a.name}», ${i + 1}-qator tushunarsiz: ${a.steps[i]}` }); } Object.assign(cfg, JSON.parse(JSON.stringify(m.cfg))); ber({ t: 'ok', id }); ber({ t: 'hello', ok: true, ver: '1.0.0', board: 'devkit', relays: false, cfg }); }
+    else ber({ t: 'ok', id });
+  } };
+  const soat = setInterval(holat, 2000);
+  setTimeout(() => { s.readyState = 1; if (s.onopen) s.onopen(); }, 200);
+  return s;
+};
+window.fetch = async () => ({ ok: false, status: 0, json: async () => ({ err: 'Bu namuna, haqiqiy qurilma ulanmagan.' }) });
+setInterval(() => { if (bet.t === 'vid' && bet.on && (app === 'br')) { bet.s = Math.min(uzun(VIDEO[bet.i]), bet.s + .5); vaqtChiz(); } }, 500);
+new ResizeObserver(ustida).observe(ek);
+chiz();
+}
+</script>
+<script>
+'use strict';
+const $ = (s, o = document) => o.querySelector(s);
+const kut = ms => new Promise(r => setTimeout(r, ms));
+
+function h(teg, xos = {}, ...ichi) {
+  const e = document.createElement(teg);
+  for (const [k, v] of Object.entries(xos)) {
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...ichi.flat(Infinity).filter(x => x != null && x !== false));
+  return e;
+}
+function svg(d) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p);
+  return s;
+}
+const IKON = {
+  ong: 'M9 5l7 7-7 7', chap: 'M15 5l-7 7 7 7', qulf: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  strelka: 'M12 3v18M3 12h18M12 3L9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3',
+  kursor: 'M6 3.5l12.5 9-5.6 1.2L10 19z', ochir: 'M9 6h11v12H9l-6-6zM12 9.5l5 5M17 9.5l-5 5', enter: 'M20 5v8H5M9 9l-4 4 4 4',
+};
+function xotira(k, v) {
+  try {
+    if (v === undefined) return localStorage.getItem('poko.' + k);
+    if (v === null) localStorage.removeItem('poko.' + k); else localStorage.setItem('poko.' + k, v);
+  } catch { /* yopiq oynada xotira boʻlmaydi */ }
+  return null;
+}
+
+let xabarT;
+function xabar(matn) {
+  const x = $('#xabar');
+  x.firstElementChild.textContent = matn;
+  x.className = 'bor';
+  clearTimeout(xabarT);
+  xabarT = setTimeout(() => { x.className = ''; }, Math.max(2600, matn.length * 55));
+}
+
+/* ---------------- Aloqa */
+let ws = null, kalit = xotira('kalit') || '', ulangan = false, oxirgi = 0, qayta = 400, ulanT = 0, raqam = 1, uzilganda = performance.now();
+let soz = null;
+const kutish = new Map(), holat = { usb: 0, busy: false, rssi: 0, ip: '' }, info = {};
+
+const yubor = m => { if (ulangan && ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+function sora(m, ms = 8000) {
+  return new Promise((hal, rad) => {
+    if (!ulangan) return rad(new Error('Poko Dok bilan aloqa yoʻq.'));
+    const id = raqam++;
+    kutish.set(id, { hal, rad, t: setTimeout(() => { kutish.delete(id); rad(new Error('Javob kelmadi, qayta urinib koʻring.')); }, ms) });
+    yubor({ ...m, id });
+  });
+}
+
+function ulan() {
+  clearTimeout(ulanT);
+  const s = ws = window.POKO_DEMO ? window.POKO_DEMO() : new WebSocket('ws://' + location.host + '/ws');
+  s.onopen = () => { oxirgi = performance.now(); s.send(JSON.stringify({ t: 'hello', key: kalit })); };
+  s.onmessage = e => {
+    if (s !== ws) return;
+    oxirgi = performance.now();
+    let m;
+    try { m = JSON.parse(e.data); } catch { return; }
+    qabul(m);
+  };
+  s.onclose = () => { if (s === ws) uzildi(); };
+  // Router yoʻq joyda ulanish uzoq osilib qolmasin
+  setTimeout(() => { if (s === ws && s.readyState === 0) { s.onclose = null; s.close(); uzildi(); } }, 5000);
+}
+
+function uzildi() {
+  if (ulangan) uzilganda = performance.now();
+  ws = null;
+  ulangan = false;
+  for (const k of kutish.values()) { clearTimeout(k.t); k.rad(new Error('Aloqa uzildi, qayta ulanyapti.')); }
+  kutish.clear();
+  chiz();
+  clearTimeout(ulanT);
+  ulanT = setTimeout(ulan, qayta);
+  qayta = Math.min(qayta * 1.6, 4000);
+}
+
+function qaytaUlan() {
+  const s = ws;
+  if (s) { s.onclose = null; try { s.close(); } catch { /* allaqachon yopilgan */ } }
+  qayta = 100;
+  uzildi();
+}
+
+function qabul(m) {
+  if (m.t === 'hello') {
+    if (m.ok) {
+      soz = m.cfg;
+      Object.assign(info, { ver: m.ver, board: m.board, relays: m.relays });
+      ulangan = true;
+      qayta = 400;
+      if (pinVaraq) { yop(pinVaraq); pinVaraq = null; }
+      tugmalarChiz();
+      chiz();
+    } else {
+      kalit = '';
+      xotira('kalit', null);
+      pinSora();
+    }
+  } else if (m.t === 'pin') {
+    if (m.key) { kalit = m.key; xotira('kalit', kalit); }
+    if (!ulangan) { if (m.ok) ws.send(JSON.stringify({ t: 'hello', key: kalit })); else if (pinVaraq) pinVaraq.xato(m); }
+  } else if (m.t === 'st') {
+    Object.assign(holat, m);
+    chiz();
+  } else {
+    const k = kutish.get(m.id);
+    if (k) {
+      clearTimeout(k.t);
+      kutish.delete(m.id);
+      if (m.t === 'err') k.rad(new Error(m.err)); else k.hal(m);
+    } else if (m.t === 'err') xabar(m.err);
+  }
+}
+
+setInterval(() => {
+  if (ulangan && performance.now() - oxirgi > 6500) qaytaUlan();
+  if (!ulangan) chiz();
+}, 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !$('#pult').hidden && performance.now() - oxirgi > 2500) qaytaUlan();
+});
+
+/* ---------------- Holat va tugmalar */
+function chiz() {
+  const uzoq = performance.now() - uzilganda > 8000;
+  const s = !ulangan ? (uzoq ? 'Poko Dok topilmadi' : 'Ulanyapti…')
+    : holat.usb === 0 ? 'S22 ulanmagan'
+    : holat.busy ? 'Bajarilyapti'
+    : holat.usb === 2 ? 'S22 uxlayapti' : 'S22 ulangan';
+  document.body.classList.toggle('yoniq', ulangan && holat.usb === 1);
+  document.body.classList.toggle('uyqu', ulangan && holat.usb === 2);
+  const x = $('#holat span');
+  if (x.textContent !== s) x.textContent = s;
+}
+
+function holatYordami() {
+  if (ulangan && holat.busy) { sora({ t: 'stop' }).then(() => xabar('Toʻxtatildi'), e => xabar(e.message)); return; }
+  const [sarlavha, matn] = !ulangan
+    ? ['Poko Dok topilmadi', 'Telefon Poko Dok bilan bitta Wi-Fi da boʻlishi kerak. Poko Dok chirogʻi yonmayotgan boʻlsa, unga quvvat kelmayapti.']
+    : holat.usb === 0
+      ? ['S22 ulanmagan', 'ESP32 platasining «USB» porti hubga, hub esa S22 ga ulangan boʻlsin. «UART» porti S22 uchun ishlamaydi.']
+      : holat.usb === 2
+        ? ['S22 uxlayapti', 'Istalgan tugmani bossangiz, uygʻonadi.']
+        : ['Hammasi joyida', 'Poko Dok va S22 ulangan.'];
+  pastki(sarlavha, matn, [['Yopish']]);
+}
+
+async function bajar(m, tugma) {
+  const t = tugma && setTimeout(() => tugma.setAttribute('aria-busy', 'true'), 220);
+  try {
+    const r = await sora(m, 45000);
+    if (r.skip) xabar(`${r.skip} ta harf yozilmadi. Televizorga faqat lotin harflari yoziladi.`);
+    return true;
+  } catch (e) {
+    xabar(e.message);
+    return false;
+  } finally {
+    clearTimeout(t);
+    if (tugma) tugma.removeAttribute('aria-busy');
+  }
+}
+
+function buyruq(s) {
+  const i = s.indexOf(':'), t = s.slice(0, i), k = s.slice(i + 1);
+  return t === 'run' ? { t, a: k } : { t, k };
+}
+
+for (const b of document.querySelectorAll('[data-t]')) {
+  const m = buyruq(b.dataset.t);
+  if (!('q' in b.dataset)) { b.addEventListener('click', () => bajar(m, b)); continue; }
+  // Bosib turilsa takrorlanadi
+  let t = 0;
+  const tugat = () => { clearTimeout(t); t = 0; };
+  b.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    bajar(m, null);
+    const yana = () => { yubor(m); t = setTimeout(yana, m.t === 'run' ? 420 : 130); };
+    tugat();
+    t = setTimeout(yana, 450);
+  });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, tugat);
+  b.addEventListener('click', e => { if (e.detail === 0) bajar(m, null); });   // klaviatura va VoiceOver uchun
+}
+
+function tugmalarChiz() {
+  const q = $('#qoshimcha'), bor = soz.actions.filter(a => a.show && a.id !== 'youtube');
+  q.replaceChildren(...bor.map(a => h('button', { class: 'k', onclick: e => bajar({ t: 'run', a: a.id }, e.currentTarget) }, a.name)));
+  q.hidden = !bor.length;
+}
+$('#k-yt').onclick = e => bajar({ t: 'run', a: 'youtube' }, e.currentTarget);
+$('#k-qidir').onclick = () => qidirVaraq();
+$('#k-sozlama').onclick = () => sozlamaVaraq();
+$('#holat').onclick = holatYordami;
+$('#k-quvvat').onclick = () => pastki('S22 quvvati', holat.usb === 0 && !info.relays ? 'S22 hozir ulanmagan, shuning uchun buyruq yetib bormaydi.' : 'Uxlagan S22 istalgan tugmadan ham uygʻonadi.', [
+  ['Uygʻotish', () => bajar({ t: 'sys', k: 'WAKE' })],
+  ['Uxlatish', () => bajar({ t: 'sys', k: 'SLEEP' })],
+  info.relays && ['Quvvat tugmasini bosish', () => bajar({ t: 'pwr', k: 'press' })],
+  info.relays && ['Majburan oʻchirish', () => bajar({ t: 'pwr', k: 'hold' })],
+  ['Bekor qilish'],
+].filter(Boolean));
+
+/* ---------------- Sensorli maydon */
+{
+  const pad = $('#pad'), m = $('#maydon'), barmoq = new Map();
+  let sx = 0, sy = 0, gx = 0, gy = 0, raf = 0, boshi = 0, yurdi = 0, kop = 0, oldingi = 0, sudra = false, tayyor = false, uzoqT = 0, uzoq = false;
+
+  const jonat = () => {
+    raf = 0;
+    const x = Math.trunc(sx), y = Math.trunc(sy);
+    if (x || y) { sx -= x; sy -= y; yubor({ t: 'mv', x, y }); }
+    const a = Math.trunc(gx), b = Math.trunc(gy);
+    if (a || b) { gx -= a; gy -= b; yubor({ t: 'wh', x: a, y: b }); }
+  };
+  const rejala = () => { if (!raf) raf = requestAnimationFrame(jonat); };
+  const nur = e => { const r = pad.getBoundingClientRect(); pad.style.setProperty('--gx', (e.clientX - r.left) + 'px'); };
+
+  m.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  m.addEventListener('contextmenu', e => e.preventDefault());
+  m.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button) return;
+    try { m.setPointerCapture(e.pointerId); } catch { /* sinovdagi sunʼiy barmoq */ }
+    barmoq.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+    nur(e);
+    pad.classList.add('teg');
+    if (barmoq.size === 1) {
+      boshi = e.timeStamp; yurdi = sx = sy = 0; kop = 1; uzoq = false;
+      tayyor = boshi - oldingi < 280;             // tegib, darrov yana bosib surish = sudrash
+      if (!tayyor) uzoqT = setTimeout(() => { if (barmoq.size === 1 && yurdi < 8) { uzoq = true; bajar({ t: 'ck', b: 2 }); } }, 520);
+    } else {
+      kop = Math.max(kop, barmoq.size); sx = sy = 0;
+      clearTimeout(uzoqT);
+    }
+  });
+  m.addEventListener('pointermove', e => {
+    const p = barmoq.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y, dt = Math.max(e.timeStamp - p.t, 4);
+    Object.assign(p, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+    yurdi += Math.hypot(dx, dy);
+    if (yurdi > 8) clearTimeout(uzoqT);
+    nur(e);
+    if (uzoq) return;
+    if (kop === 1) {
+      const g = (soz ? soz.speed : 1.2) * (0.6 + 0.9 * Math.min(Math.hypot(dx, dy) / dt, 1.6));
+      sx += dx * g; sy += dy * g;
+      // Tegishdagi mayda titrash koʻrsatkichni qoʻzgʻatmaydi, sudrashda esa tugma siljishdan oldin bosiladi
+      if (!sudra && (tayyor ? yurdi <= 8 : yurdi <= 4 && e.timeStamp - boshi < 150)) return;
+      if (tayyor && !sudra) { sudra = true; yubor({ t: 'bt', b: 1, d: 1 }); }
+    } else {
+      const y = (soz && !soz.natural ? -1 : 1) / 22 / barmoq.size;
+      gx -= dx * y; gy += dy * y;
+    }
+    rejala();
+  });
+  const tugadi = (e, bekor) => {
+    if (!barmoq.delete(e.pointerId) || barmoq.size) return;
+    clearTimeout(uzoqT);
+    pad.classList.remove('teg');
+    if (raf) { cancelAnimationFrame(raf); jonat(); }
+    if (sudra) { sudra = false; yubor({ t: 'bt', b: 1, d: 0 }); }
+    else if (!bekor && !uzoq && yurdi < 10 && e.timeStamp - boshi < 420) {
+      bajar({ t: 'ck', b: kop === 2 ? 2 : kop > 2 ? 4 : 1 });
+      if (kop === 1) oldingi = e.timeStamp;
+    }
+    if (!$('#ishora').classList.contains('ket') && yurdi > 40) { $('#ishora').classList.add('ket'); xotira('ishora', '1'); }
+  };
+  m.addEventListener('pointerup', e => tugadi(e, false));
+  m.addEventListener('pointercancel', e => tugadi(e, true));
+  if (xotira('ishora')) $('#ishora').classList.add('ket');
+
+  // Oʻngdagi tirqishlar: bir barmoq bilan aylantirish, qoʻyib yuborilsa sekinlashib toʻxtaydi
+  const ts = $('#tasma'), ic = ts.firstElementChild;
+  let kim = null, y0 = 0, t0 = 0, v = 0, surildi = 0, inersiya = 0;
+  const aylantir = d => {
+    surildi += d;
+    ic.style.setProperty('--ty', (surildi % 13) + 'px');
+    gy += (soz && !soz.natural ? -d : d) / 16;
+    rejala();
+  };
+  ts.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  ts.addEventListener('pointerdown', e => {
+    if (kim !== null) return;
+    kim = e.pointerId; y0 = e.clientY; t0 = e.timeStamp; v = 0;
+    cancelAnimationFrame(inersiya);
+    try { ts.setPointerCapture(kim); } catch { /* sinovdagi sunʼiy barmoq */ }
+    ts.classList.add('teg');
+  });
+  ts.addEventListener('pointermove', e => {
+    if (e.pointerId !== kim) return;
+    const d = e.clientY - y0, dt = Math.max(e.timeStamp - t0, 4);
+    v = v * 0.6 + d / dt * 0.4;
+    y0 = e.clientY; t0 = e.timeStamp;
+    aylantir(d);
+  });
+  const tushdi = e => {
+    if (e.pointerId !== kim) return;
+    kim = null;
+    ts.classList.remove('teg');
+    if (e.timeStamp - t0 > 90) v = 0;
+    const yur = () => { v *= 0.95; if (Math.abs(v) < 0.05) return; aylantir(v * 16); inersiya = requestAnimationFrame(yur); };
+    if (Math.abs(v) > 0.3) yur();
+  };
+  ts.addEventListener('pointerup', tushdi);
+  ts.addEventListener('pointercancel', tushdi);
+
+  // Sichqoncha yoki strelkalar
+  const almash = strelka => {
+    xotira('strelka', strelka ? '1' : null);
+    $('#strelka').hidden = !strelka;
+    m.hidden = ts.hidden = strelka;
+    $('#ishora').hidden = strelka;
+    pad.classList.toggle('strelkali', strelka);
+    $('#k-rejim').replaceChildren(svg(strelka ? IKON.kursor : IKON.strelka), strelka ? 'Sichqoncha' : 'Strelkalar');
+    $('#k-rejim').onclick = () => almash(!strelka);
+  };
+  almash(!!xotira('strelka'));
+}
+
+/* ---------------- Varaqlar */
+const varaqlar = [];
+function varaq(orqaga, ichi, markaz) {
+  const e = h('section', { class: 'varaq' },
+    orqaga !== null && h('div', { class: 'tepa' }, h('button', { onclick: () => yop(e) }, orqaga || 'Yopish')),
+    markaz ? h('div', { class: 'markaz' }, ichi) : ichi);
+  varaqlar.push(e);
+  $('#varaqlar').append(e);
+  $('#pult').inert = true;
+  return e;
+}
+function yop(e) {
+  const i = varaqlar.indexOf(e);
+  if (i < 0) return;
+  if (document.activeElement) document.activeElement.blur();
+  varaqlar.splice(i, 1);
+  e.remove();
+  $('#pult').inert = varaqlar.length > 0;
+}
+function pastki(sarlavha, matn, tugmalar) {
+  const ketsin = () => { p.remove(); $('#pult').inert = varaqlar.length > 0; };
+  const p = h('div', { class: 'parda', onclick: e => { if (e.target === p) ketsin(); } },
+    h('div', { class: 'pastki', role: 'dialog', 'aria-label': sarlavha }, h('h1', {}, sarlavha), matn && h('p', {}, matn),
+      tugmalar.map(([nom, ish]) => h('button', { class: 'k', onclick: () => { ketsin(); if (ish) ish(); } }, nom))));
+  $('#varaqlar').append(p);
+  $('#pult').inert = true;
+}
+function belgi() {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  s.setAttribute('class', 'yozuv'); s.setAttribute('viewBox', '0 0 165.8 20'); u.setAttribute('href', '#logo'); s.append(u);
+  return s;
+}
+const matnXos = { autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' };
+
+let pinVaraq = null;
+function pinSora() {
+  $('#pult').hidden = false;
+  if (pinVaraq) return;
+  const i = h('input', { type: 'tel', inputmode: 'numeric', class: 'pin', maxlength: 8, 'aria-label': 'PIN', ...matnXos });
+  const x = h('p', { class: 'xato', role: 'alert' });
+  const b = h('button', { class: 'katta' }, 'Kirish');
+  const kir = () => {
+    if (!/^\d{4,8}$/.test(i.value)) { x.textContent = 'PIN 4 tadan 8 tagacha raqam boʻladi.'; return; }
+    if (!ws || ws.readyState !== 1) { x.textContent = 'Poko Dok bilan aloqa yoʻq, qayta ulanyapti.'; return; }
+    b.disabled = true;
+    ws.send(JSON.stringify({ t: 'pin', pin: i.value }));
+    setTimeout(() => { b.disabled = false; }, 3000);
+  };
+  b.onclick = kir;
+  i.onkeydown = e => { if (e.key === 'Enter') kir(); };
+  pinVaraq = varaq(null, [belgi(), h('h1', {}, 'PIN ni kiriting'), h('p', { style: 'margin:8px 0 20px' }, 'Poko Dok ni birinchi sozlashda oʻzingiz tanlagan raqam.'), i, x, b], true);
+  pinVaraq.xato = m => {
+    b.disabled = false;
+    i.value = '';
+    i.focus();
+    x.textContent = m.wait ? `Juda koʻp xato urinish. ${m.wait > 90 ? Math.ceil(m.wait / 60) + ' daqiqadan' : m.wait + ' soniyadan'} keyin qayta kiriting.`
+      : `PIN toʻgʻri kelmadi. Yana ${m.left} ta urinish qoldi.`;
+  };
+  i.focus();
+}
+
+function qidirVaraq() {
+  const eski = JSON.parse(xotira('qidiruv') || '[]');
+  const i = h('input', { type: 'text', placeholder: 'Qoʻshiq, video yoki kanal nomi', enterkeyhint: 'search', 'aria-label': 'Matn', ...matnXos });
+  const qidir = q => {
+    q = q.trim();
+    if (!q) { i.focus(); return; }
+    xotira('qidiruv', JSON.stringify([q, ...eski.filter(x => x !== q)].slice(0, 6)));
+    yop(v);
+    bajar({ t: 'run', a: 'yt_search', q }, $('#k-yt'));
+  };
+  i.onkeydown = e => { if (e.key === 'Enter') qidir(i.value); };
+  const v = varaq('', [
+    i,
+    h('button', { class: 'katta', style: 'margin-top:12px', onclick: () => qidir(i.value) }, 'YouTube da qidirish'),
+    h('button', { class: 'k', onclick: async e => { if (i.value && await bajar({ t: 'txt', s: i.value }, e.currentTarget)) i.value = ''; } }, 'Televizorga yozish'),
+    h('small', { class: 'izoh' }, 'Matn televizorda tanlangan joyga yoziladi, faqat lotin harflarida. Qidiruvda har qanday harf ishlaydi.'),
+    h('div', { class: 'ikki', style: 'margin-top:14px' },
+      h('button', { class: 'k', onclick: () => bajar({ t: 'key', k: 'BACKSPACE' }) }, svg(IKON.ochir), 'Oʻchirish'),
+      h('button', { class: 'k', onclick: () => bajar({ t: 'key', k: 'ENTER' }) }, svg(IKON.enter), 'Enter')),
+    eski.length > 0 && [h('h2', {}, 'Oldingi qidiruvlar'), h('div', { class: 'royxat' }, eski.map(q => h('button', { onclick: () => qidir(q) }, h('span', { class: 'nom' }, q), svg(IKON.ong))))],
+  ]);
+  for (const s of v.querySelectorAll('.ikki svg')) s.setAttribute('style', 'width:21px;height:21px');
+  i.focus();
+}
+
+async function saqla() {
+  try { await sora({ t: 'cfg', cfg: soz }); return true; } catch (e) { xabar(e.message); return false; }
+}
+
+function sozlamaVaraq() {
+  if (!soz) { holatYordami(); return; }
+  const tez = h('input', { type: 'range', min: 0.5, max: 3, step: 0.1, value: soz.speed, 'aria-label': 'Koʻrsatkich tezligi' });
+  const boya = () => tez.style.setProperty('--q', (tez.value - 0.5) / 2.5 * 100 + '%');
+  boya();
+  tez.oninput = () => { soz.speed = +tez.value; boya(); };
+  tez.onchange = saqla;
+  const qator = (nom, izoh, ish, ong) => h('button', { onclick: ish }, h('span', { class: 'nom' }, nom, izoh && h('small', {}, izoh)), h('span', { class: 'ong' }, ong || svg(IKON.ong)));
+  const yonalish = h('button', { role: 'switch', 'aria-checked': String(soz.natural), onclick: async e => { soz.natural = !soz.natural; e.currentTarget.setAttribute('aria-checked', String(soz.natural)); await saqla(); } },
+    h('span', { class: 'nom' }, 'Sahifa barmoq bilan birga yursin', h('small', {}, 'Oʻchirilsa, teskari tomonga aylanadi')), h('i', { class: 'kalit' }));
+  const ilova = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const kuch = holat.rssi ? (holat.rssi > -60 ? 'yaxshi' : holat.rssi > -72 ? 'oʻrtacha' : 'past') + ` (${holat.rssi} dBm)` : 'nomaʼlum';
+  const v = varaq('', [
+    h('h1', {}, 'Sozlamalar'),
+    h('h2', {}, 'Koʻrsatkich tezligi'), tez,
+    h('div', { class: 'royxat' }, yonalish),
+    h('h2', {}, 'Tugmalar'),
+    h('div', { class: 'royxat' },
+      qator('YouTube qanday ochilsin', 'Ochilmasa, boshqa usulni sinab koʻring', () => usulVaraq()),
+      qator('Tugmalarni oʻzgartirish', 'Yangi tugma qoʻshish ham shu yerda', () => tugmaRoyxati())),
+    !ilova && [h('h2', {}, 'Ilova qilib qoʻyish'),
+      h('p', {}, 'Safari da ulashish belgisini bosing (koʻrinmasa, avval «…» ni), keyin «На экран „Домой“» yoki «Add to Home Screen» ni tanlang. Pult ekrandagi belgisidan butun ekranda ochiladi, PIN yana bir marta soʻraladi.')],
+    h('h2', {}, 'Qurilma'),
+    h('div', { class: 'royxat' },
+      qator('PIN ni almashtirish', 'Boshqa telefonlar yangi PIN bilan qayta kiradi', () => pinAlmash()),
+      qator('Wi-Fi ni almashtirish', null, () => wifiAlmash()),
+      qator('Dasturni yangilash', 'Hozirgi versiya: ' + info.ver, () => yangilaVaraq()),
+      h('div', {}, h('span', { class: 'nom' }, 'Manzil'), h('span', { class: 'ong' }, holat.ip || location.hostname)),
+      h('div', {}, h('span', { class: 'nom' }, 'Wi-Fi signali'), h('span', { class: 'ong' }, kuch))),
+  ]);
+  return v;
+}
+
+const USUL = {
+  brauzer: ['Brauzer orqali', 'Brauzerni ochib, youtube.com ga kiradi', () => ['key META+B', 'wait 1800', 'key CTRL+L', 'wait 300', 'text youtube.com', 'key ENTER']],
+  nomi: ['Nomini yozib', 'Ilovalar roʻyxatini ochib, YouTube ni qidiradi', () => ['key META', 'wait 900', 'text youtube', 'wait 900', 'key ENTER']],
+  belgi: ['Belgisini bosib', 'Belgi turgan joyni oʻzingiz koʻrsatasiz', (x, y, ikki) => ['key META+ENTER', 'wait 900', `tap ${x} ${y}`, ...(ikki ? ['wait 60', `tap ${x} ${y}`] : [])]],
+};
+function usulVaraq() {
+  const a = soz.actions.find(q => q.id === 'youtube') || { id: 'youtube', name: 'YouTube', show: true, steps: [] };
+  const taps = a.steps.filter(s => s.startsWith('tap '));
+  let x = 8, y = 20, ikki = taps.length === 2;
+  if (taps[0]) [x, y] = taps[0].slice(4).split(' ').map(Number);
+  let tanlov = taps[0] ? 'belgi' : Object.keys(USUL).find(k => k !== 'belgi' && USUL[k][2]().join() === a.steps.join()) || '';
+  const qadamlar = () => USUL[tanlov][2](+x.toFixed(1), +y.toFixed(1), ikki);
+
+  const nuqta = h('i'), tv = h('div', { class: 'tv', 'aria-label': 'Televizor ekrani' }, nuqta);
+  const qoy = () => { nuqta.style.left = x + '%'; nuqta.style.top = y + '%'; };
+  const sur = e => {
+    const r = tv.getBoundingClientRect(), chek = v => Math.min(99.5, Math.max(0.5, v));
+    x = chek((e.clientX - r.left - 3) / (r.width - 6) * 100); y = chek((e.clientY - r.top - 3) / (r.height - 6) * 100);
+    qoy();
+  };
+  tv.onpointerdown = e => { try { tv.setPointerCapture(e.pointerId); } catch { /* sinov */ } sur(e); };
+  tv.onpointermove = e => { if (e.buttons || e.pointerType === 'touch') sur(e); };
+  qoy();
+  const ikkiB = h('button', { role: 'switch', 'aria-checked': String(ikki), onclick: () => { ikki = !ikki; ikkiB.setAttribute('aria-checked', String(ikki)); } },
+    h('span', { class: 'nom' }, 'Ikki marta bosish', h('small', {}, 'Bir marta bosilganda belgi faqat tanlansa')), h('i', { class: 'kalit' }));
+  const joy = h('div', {}, h('p', { style: 'margin-top:20px' }, 'Bu toʻrtburchak televizor ekrani. Doirani YouTube belgisi turgan joyga suring.'), tv, h('div', { class: 'royxat' }, ikkiB));
+
+  const r = h('div', { class: 'royxat', role: 'radiogroup' }, Object.entries(USUL).map(([k, [nom, izoh]]) =>
+    h('button', { role: 'radio', 'data-k': k, onclick: () => { tanlov = k; yangi(); } }, h('i', { class: 'nuqta' }), h('span', { class: 'nom' }, nom, h('small', {}, izoh)))));
+  const sina = h('button', { class: 'k', onclick: e => bajar({ t: 'try', steps: qadamlar() }, e.currentTarget) }, 'Televizorda sinab koʻrish');
+  const ok = h('button', { class: 'katta', onclick: async () => {
+    a.steps = qadamlar();
+    if (!soz.actions.includes(a)) soz.actions.unshift(a);
+    if (await saqla()) { yop(v); xabar('Saqlandi'); }
+  } }, 'Saqlash');
+  const yangi = () => {
+    for (const b of r.children) b.setAttribute('aria-checked', String(b.dataset.k === tanlov));
+    joy.hidden = tanlov !== 'belgi';
+    sina.disabled = ok.disabled = !tanlov;
+  };
+  const v = varaq('Orqaga', [h('h1', {}, 'YouTube qanday ochilsin'), h('p', { style: 'margin-top:8px' }, 'Usulni tanlab, televizorda sinang. Ishlaganini saqlang.'), r, joy, sina, ok]);
+  yangi();
+}
+
+function tugmaRoyxati() {
+  const r = h('div', { class: 'royxat' });
+  const toldir = () => r.replaceChildren(...soz.actions.map(a => h('button', { onclick: () => tugmaTahrir(a, toldir) },
+    h('span', { class: 'nom' }, a.name, h('small', {}, a.show ? 'Pultda koʻrinadi' : 'Pult ichida ishlatiladi')), svg(IKON.ong))));
+  toldir();
+  varaq('Orqaga', [h('h1', {}, 'Tugmalar'), h('div', { style: 'margin-top:16px' }, r),
+    h('button', { class: 'k', onclick: () => tugmaTahrir(null, toldir) }, 'Yangi tugma')]);
+}
+
+const ICHKI = ['youtube', 'yt_search', 'back10', 'fwd10', 'full', 'home', 'back', 'apps'];
+function tugmaTahrir(a, keyin) {
+  const nom = h('input', { type: 'text', maxlength: 30, value: a ? a.name : '', ...matnXos });
+  const q = h('textarea', { rows: 7, value: a ? a.steps.join('\n') : 'key META\nwait 900\ntext netflix\nwait 900\nkey ENTER', ...matnXos });
+  const kor = h('button', { role: 'switch', 'aria-checked': String(a ? a.show : true), onclick: () => kor.setAttribute('aria-checked', String(kor.getAttribute('aria-checked') !== 'true')) },
+    h('span', { class: 'nom' }, 'Pultda koʻrinsin'), h('i', { class: 'kalit' }));
+  const qatorlar = () => q.value.split('\n').map(s => s.trim()).filter(Boolean);
+  const saqlab = async yangi => {
+    const eski = soz.actions;
+    soz.actions = yangi;
+    if (await saqla()) { yop(v); keyin(); xabar('Saqlandi'); } else soz.actions = eski;
+  };
+  const v = varaq('Orqaga', [
+    h('h1', {}, a ? a.name : 'Yangi tugma'),
+    h('label', { class: 'maydoncha' }, h('span', {}, 'Nomi'), nom),
+    h('label', { class: 'maydoncha' }, h('span', {}, 'Nima qilsin'), q),
+    h('small', { class: 'izoh' }, 'Har bir qatorda bitta qadam: key CTRL+L (tugma), text salom (matn), wait 500 (kutish, millisekund), tap 50 90 (ekranning shu foizini bosish), media PLAY, click, wheel -3.'),
+    !ICHKI.includes(a && a.id) && h('div', { class: 'royxat', style: 'margin-top:14px' }, kor),
+    h('button', { class: 'k', onclick: e => bajar({ t: 'try', steps: qatorlar() }, e.currentTarget) }, 'Televizorda sinab koʻrish'),
+    h('button', { class: 'katta', onclick: () => {
+      if (!nom.value.trim()) { nom.focus(); xabar('Tugmaga nom bering.'); return; }
+      const t = { id: a ? a.id : 't' + Date.now().toString(36), name: nom.value.trim(), show: ICHKI.includes(a && a.id) ? a.show : kor.getAttribute('aria-checked') === 'true', steps: qatorlar() };
+      saqlab(a ? soz.actions.map(z => (z === a ? t : z)) : [...soz.actions, t]);
+    } }, 'Saqlash'),
+    a && !ICHKI.includes(a.id) && h('button', { class: 'k', style: 'color:var(--qizil)', onclick: () => pastki(`«${a.name}» oʻchirilsinmi?`, '', [['Oʻchirish', () => saqlab(soz.actions.filter(z => z !== a))], ['Bekor qilish']]) }, 'Tugmani oʻchirish'),
+  ]);
+}
+
+function pinAlmash() {
+  const xos = { type: 'tel', inputmode: 'numeric', class: 'pin', maxlength: 8, ...matnXos };
+  const e1 = h('input', xos), e2 = h('input', xos), x = h('p', { class: 'xato', role: 'alert' });
+  const v = varaq('Orqaga', [h('h1', {}, 'PIN ni almashtirish'),
+    h('label', { class: 'maydoncha' }, h('span', {}, 'Hozirgi PIN'), e1),
+    h('label', { class: 'maydoncha' }, h('span', {}, 'Yangi PIN'), e2, h('small', {}, '4 tadan 8 tagacha raqam')), x,
+    h('button', { class: 'katta', onclick: async () => {
+      try { await sora({ t: 'pinset', old: e1.value, new: e2.value }); yop(v); xabar('PIN almashtirildi'); } catch (e) { x.textContent = e.message; }
+    } }, 'Almashtirish')]);
+  e1.focus();
+}
+
+async function api(manzil, ish = {}) {
+  let r;
+  try { r = await fetch(manzil, { cache: 'no-store', ...ish, headers: { 'X-Key': kalit } }); } catch { throw new Error('Poko Dok bilan aloqa yoʻq.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.err || 'Xatolik: ' + r.status);
+  return j;
+}
+
+function wifiAlmash() {
+  pastki('Wi-Fi almashtirilsinmi?', 'Wi-Fi va PIN oʻchadi, Poko Dok qayta yoqilib, «Poko-Dok» nomli oʻz tarmogʻini ochadi (paroli pokodok1). Tugmalar saqlanib qoladi.', [
+    ['Almashtirish', async () => {
+      try {
+        await api('/api/reset', { method: 'POST' });
+        kalit = ''; xotira('kalit', null);
+        varaq(null, [h('h1', {}, 'Endi «Poko-Dok» tarmogʻiga ulaning'), h('p', { style: 'margin-top:10px' }, 'Telefon Sozlamalari, Wi-Fi boʻlimida «Poko-Dok» ni tanlang. Paroli: pokodok1. Sozlash sahifasi oʻzi ochiladi.')], true);
+      } catch (e) { xabar(e.message); }
+    }], ['Bekor qilish']]);
+}
+
+function yangilaVaraq() {
+  const f = h('input', { type: 'file', hidden: true }), x = h('p', { class: 'xato', role: 'alert' });
+  const b = h('button', { class: 'katta', onclick: () => f.click() }, 'Faylni tanlash');
+  f.onchange = () => {
+    const fayl = f.files[0];
+    if (!fayl) return;
+    const r = new XMLHttpRequest();
+    const tugadi = xato => { b.disabled = false; b.textContent = 'Faylni tanlash'; f.value = ''; x.textContent = xato; };
+    b.disabled = true;
+    x.textContent = '';
+    r.open('POST', '/api/update');
+    r.setRequestHeader('X-Key', kalit);
+    r.upload.onprogress = e => { b.textContent = `Yuklanyapti: ${Math.round(e.loaded / e.total * 100)}%`; };
+    r.onload = () => {
+      let j = {};
+      try { j = JSON.parse(r.responseText); } catch { /* javobsiz uzildi */ }
+      if (r.status !== 200) return tugadi(j.err || 'Yangilab boʻlmadi, qayta urinib koʻring.');
+      yop(v);
+      xabar('Yangilandi. Poko Dok qayta yoqilyapti, 10 soniyadan keyin ulanadi.');
+    };
+    r.onerror = () => tugadi('Aloqa uzilib qoldi, qayta urinib koʻring.');
+    r.send(fayl);
+  };
+  const v = varaq('Orqaga', [h('h1', {}, 'Dasturni yangilash'), h('p', { style: 'margin-top:8px' }, `Hozirgi versiya: ${info.ver}. Nomi «yangilash» bilan tugaydigan .bin faylni tanlang. Yangi versiya ishlamasa, Poko Dok oʻzi eskisiga qaytadi.`), f, x, b]);
+}
+
+/* ---------------- Birinchi sozlash */
+function sozlash(j) {
+  let tarmoq = null;
+  const r = h('div', { class: 'royxat' }, h('div', {}, h('span', { class: 'nom' }, 'Qidirilyapti…')));
+  const par = h('input', { type: 'text', 'aria-label': 'Wi-Fi paroli', ...matnXos }), pin = h('input', { type: 'tel', inputmode: 'numeric', class: 'pin', maxlength: 8, 'aria-label': 'PIN', ...matnXos });
+  const x = h('p', { class: 'xato', role: 'alert' }), b = h('button', { class: 'katta' }, 'Ulash');
+  const parM = h('label', { class: 'maydoncha' }, h('span', {}, 'Wi-Fi paroli'), par);
+  const nomi = h('input', { type: 'text', maxlength: 32, 'aria-label': 'Wi-Fi nomi', ...matnXos }), nomM = h('label', { class: 'maydoncha' }, h('span', {}, 'Wi-Fi nomi'), nomi);
+  const pinM = h('label', { class: 'maydoncha' }, h('span', {}, 'Pult uchun PIN oʻylab toping'), pin, h('small', {}, '4 tadan 8 tagacha raqam. Begona odam televizoringizni boshqara olmasligi uchun kerak.'));
+  const ikkinchi = h('div', { hidden: true }, nomM, parM, !j.pin && pinM, x, b);
+  const qidir = async () => {
+    try {
+      const { list } = await api('/api/scan');
+      const kuch = s => (s > -60 ? 3 : s > -75 ? 2 : 1);
+      list.push({ boshqa: true, lock: true });
+      r.replaceChildren(...list.map(t => h('button', { role: 'radio', 'aria-checked': 'false', onclick: e => {
+        tarmoq = t;
+        for (const q of r.children) q.setAttribute('aria-checked', String(q === e.currentTarget));
+        ikkinchi.hidden = false;
+        parM.hidden = !t.lock;
+        nomM.hidden = !t.boshqa;
+        x.textContent = '';
+        (t.boshqa ? nomi : t.lock ? par : pin).focus();
+      } }, h('i', { class: 'nuqta' }), t.boshqa ? h('span', { class: 'nom' }, 'Roʻyxatda yoʻq tarmoq', h('small', {}, 'Nomini oʻzingiz yozasiz')) : [h('span', { class: 'nom' }, t.ssid),
+        h('span', { class: 'ong' }, t.lock && svg(IKON.qulf), h('i', { class: 'signal', 'data-n': kuch(t.rssi) }, h('i'), h('i'), h('i')))])));
+      if (list.length < 2) r.firstChild.before(h('div', {}, h('span', { class: 'nom' }, 'Tarmoq topilmadi', h('small', {}, 'Router yoniq va yaqin ekanini tekshirib, qayta qidiring.'))));
+    } catch (e) { r.replaceChildren(h('div', {}, h('span', { class: 'nom' }, e.message))); }
+  };
+  const v = varaq(null, [belgi(), h('h1', { style: 'margin-top:26px' }, 'Poko Dok ni uy Wi-Fi siga ulang'),
+    h('p', { style: 'margin-top:8px' }, 'Uydagi tarmoqni tanlang. Tarmoq 2.4 GHz da ishlashi kerak, 5 GHz lisi roʻyxatda chiqmaydi.'),
+    h('div', { style: 'margin-top:18px' }, r), h('button', { class: 'k', onclick: qidir }, 'Qayta qidirish'), ikkinchi]);
+  $('.yozuv', v).setAttribute('style', 'position:static;fill:#8bcd22;margin-top:14px');
+  b.onclick = async () => {
+    x.textContent = '';
+    if (!j.pin && !/^\d{4,8}$/.test(pin.value)) { x.textContent = 'PIN 4 tadan 8 tagacha raqam boʻlsin.'; pin.focus(); return; }
+    const ssid = tarmoq.boshqa ? nomi.value.trim() : tarmoq.ssid;
+    if (!ssid) { x.textContent = 'Wi-Fi nomini yozing.'; nomi.focus(); return; }
+    if (tarmoq.lock && !tarmoq.boshqa && !par.value) { x.textContent = 'Wi-Fi parolini yozing.'; par.focus(); return; }
+    b.disabled = true;
+    try { await api('/api/wifi', { method: 'POST', body: JSON.stringify({ ssid, pass: tarmoq.lock ? par.value : '', pin: pin.value }) }); }
+    catch (e) { x.textContent = e.message; b.disabled = false; return; }
+    const w = varaq(null, [h('i', { class: 'aylana' }), h('h1', {}, `«${ssid}» ga ulanyapti`),
+      h('p', { style: 'margin-top:10px' }, 'Yarim daqiqagacha ketadi. Telefon «Poko-Dok» tarmogʻidan chiqib qolsa, unga qayta ulaning.')], true);
+    for (let i = 0; i < 90; ++i) {
+      await kut(1000);
+      let n;
+      try { n = await api('/api/info'); } catch { continue; }
+      if (n.phase === 'failed') { yop(w); x.textContent = n.err; b.disabled = false; x.scrollIntoView({ block: 'center' }); return; }
+      if (n.phase === 'online') { yop(w); yop(v); return tayyor(ssid, n.ip); }
+    }
+    yop(w);
+    x.textContent = 'Poko Dok dan javob kelmadi. Uni oʻchirib yoqing va qayta urinib koʻring.';
+    b.disabled = false;
+  };
+  qidir();
+}
+
+function tayyor(ssid, ip) {
+  varaq(null, [h('h1', {}, 'Poko Dok ulandi'),
+    h('p', { style: 'margin-top:12px' }, `Endi telefonni «${ssid}» tarmogʻiga qaytaring va Safari da shu manzilni oching:`),
+    h('span', { class: 'manzil' }, 'pokodok.local'),
+    h('p', {}, 'Ochilmasa, mana buni yozing: ', h('b', { style: 'color:var(--matn);-webkit-user-select:all;user-select:all' }, ip))], true);
+}
+
+/* ---------------- Boshlanish */
+async function boshla() {
+  let j = { pin: true };
+  if (!window.POKO_DEMO) try { j = await api('/api/info'); } catch { /* pult oʻzi qayta ulanadi */ }
+  if (!j.pin) { sozlash(j); return; }
+  $('#pult').hidden = false;
+  if (j.setup && j.phase !== 'online') setTimeout(() => xabar('Uy Wi-Fi siga ulanmagan. Almashtirish: Sozlamalar, Wi-Fi.'), 1500);
+  ulan();
+}
+boshla();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+menu "Poko Dok"
+
+    choice POKO_BOARD
+        prompt "Plata"
+        default POKO_BOARD_DEVKIT
+
+        config POKO_BOARD_DEVKIT
+            bool "Tayyor ESP32-S3 platasi (DevKitC va oʻxshashlari)"
+        config POKO_BOARD_POKODOK
+            bool "Poko Dok platasi"
+    endchoice
+
+    config POKO_SIM
+        bool "Emulyator uchun (QEMU)"
+        default n
+        help
+            Faqat sinov uchun: Wi-Fi oʻrniga virtual tarmoq, USB oʻrniga UART ga yozuv.
+
+endmenu
